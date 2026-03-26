@@ -134,3 +134,6 @@
 - **图表**：Canvas 2D（`wx.createCanvasContext`）绘制环形图
 - **导航栏**：明细页 / 统计页使用 `navigationStyle: custom`，通过 `wx.getMenuButtonBoundingClientRect()` 精确避让胶囊按钮
 - **左滑删除**：原生 `touchstart / touchmove / touchend` 手势实现，水平位移 ≥ 50px 触发
+
+# smallapp_wx_nealstorage
+自己开发的微信小程序demo
