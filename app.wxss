@@ -1,0 +1,7 @@
+/* app.wxss —— 全局基础样式 */
+page {
+  background-color: #F5F5F5;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1C1C1E;
+  box-sizing: border-box;
+}

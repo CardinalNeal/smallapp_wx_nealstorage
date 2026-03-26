@@ -1,0 +1,78 @@
+<!-- pages/stats/stats.wxml -->
+<view class="page">
+
+  <!-- 状态栏占位 -->
+  <view style="height:{{statusBarHeight}}px;background:#fff;"></view>
+
+  <!-- 顶栏 -->
+  <view class="header">
+    <text class="header-title">收支统计</text>
+    <view class="month-ctrl">
+      <view class="month-arrow" bindtap="prevMonth">‹</view>
+      <text class="month-label">{{ monthLabel }}</text>
+      <view class="month-arrow" bindtap="nextMonth">›</view>
+    </view>
+  </view>
+
+  <scroll-view class="body" scroll-y>
+
+    <!-- 环形图 -->
+    <view class="chart-wrap">
+      <view wx:if="{{ noData }}" class="chart-empty">
+        <text class="chart-empty-text">暂无支出数据</text>
+      </view>
+      <canvas wx:else canvas-id="donut" style="width:260px;height:260px;"></canvas>
+    </view>
+
+    <!-- 收入小卡 -->
+    <view class="income-row">
+      <view class="income-badge">
+        <text class="ib-label">本月收入</text>
+        <text class="ib-amount">¥{{ totalIncomeText }}</text>
+      </view>
+    </view>
+
+    <!-- 排行榜 -->
+    <view class="rank-section">
+      <text class="rank-title">排行榜</text>
+
+      <view wx:if="{{ ranking.length === 0 }}" class="rank-empty">暂无数据</view>
+
+      <view
+        wx:for="{{ ranking }}"
+        wx:key="key"
+        class="rank-item"
+      >
+        <text class="rank-icon">{{ item.icon }}</text>
+        <view class="rank-body">
+          <view class="rank-top">
+            <text class="rank-name">{{ item.name }}</text>
+            <text class="rank-pct">{{ item.percent }}%</text>
+          </view>
+          <view class="rank-bar-bg">
+            <view class="rank-bar-fill" style="width:{{item.barWidth}}%;background:{{item.color}};"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height:140rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部 Tab 栏 -->
+  <view class="bottom-tab">
+    <view class="bt-item" bindtap="goIndex">
+      <text class="bt-emoji">🏠</text>
+      <text class="bt-lbl">明细</text>
+    </view>
+    <view class="bt-item bt-center" bindtap="goAdd">
+      <view class="bt-add-btn"><text class="bt-add-plus">+</text></view>
+      <text class="bt-lbl">记一笔</text>
+    </view>
+    <view class="bt-item bt-active">
+      <text class="bt-emoji">📊</text>
+      <text class="bt-lbl">统计</text>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,96 @@
+<!-- pages/add/add.wxml -->
+<view class="page">
+
+  <!-- ── 收入 / 支出 Tab ── -->
+  <view class="seg-bar">
+    <view
+      class="seg-item {{ activeTab === 'expense' ? 'seg-active' : '' }}"
+      data-tab="expense"
+      bindtap="onTabTap"
+    ><text>支出</text></view>
+    <view class="seg-divider"></view>
+    <view
+      class="seg-item {{ activeTab === 'income' ? 'seg-active' : '' }}"
+      data-tab="income"
+      bindtap="onTabTap"
+    ><text>收入</text></view>
+  </view>
+
+  <!-- ── 金额显示 + 备注 ── -->
+  <view class="amount-area">
+    <text class="amount-display {{ amountStr ? '' : 'amount-placeholder' }}">
+      {{ amountStr ? amountStr : '0' }}
+    </text>
+    <input
+      class="note-inline"
+      placeholder="备注..."
+      placeholder-class="note-ph"
+      value="{{ note }}"
+      bindinput="onNoteInput"
+      maxlength="30"
+    />
+  </view>
+
+  <!-- ── 分类宫格 ── -->
+  <view class="cat-grid">
+    <view
+      wx:for="{{ categories }}"
+      wx:key="key"
+      class="cat-item"
+      data-key="{{ item.key }}"
+      bindtap="onCategoryTap"
+    >
+      <view class="cat-icon-box {{ selectedCategory === item.key ? 'cat-selected' : '' }}">
+        <text class="cat-emoji">{{ item.icon }}</text>
+      </view>
+      <text class="cat-name {{ selectedCategory === item.key ? 'cat-name-active' : '' }}">{{ item.name }}</text>
+    </view>
+  </view>
+
+  <!-- ── 数字键盘 ── -->
+  <view class="numpad">
+
+    <!-- 左侧 3 列 × 4 行 -->
+    <view class="numpad-left">
+      <view class="np-row">
+        <view class="np-key" data-key="7"  bindtap="onKey"><text>7</text></view>
+        <view class="np-key" data-key="8"  bindtap="onKey"><text>8</text></view>
+        <view class="np-key" data-key="9"  bindtap="onKey"><text>9</text></view>
+      </view>
+      <view class="np-row">
+        <view class="np-key" data-key="4"  bindtap="onKey"><text>4</text></view>
+        <view class="np-key" data-key="5"  bindtap="onKey"><text>5</text></view>
+        <view class="np-key" data-key="6"  bindtap="onKey"><text>6</text></view>
+      </view>
+      <view class="np-row">
+        <view class="np-key" data-key="1"  bindtap="onKey"><text>1</text></view>
+        <view class="np-key" data-key="2"  bindtap="onKey"><text>2</text></view>
+        <view class="np-key" data-key="3"  bindtap="onKey"><text>3</text></view>
+      </view>
+      <view class="np-row">
+        <view class="np-key" data-key="."  bindtap="onKey"><text>.</text></view>
+        <view class="np-key" data-key="0"  bindtap="onKey"><text>0</text></view>
+        <view class="np-key np-key-del" data-key="del" bindtap="onKey"><text>del</text></view>
+      </view>
+    </view>
+
+    <!-- 右侧：日期 + 完成 -->
+    <view class="numpad-right">
+
+      <!-- 日期按钮（触发隐藏的 picker）-->
+      <picker mode="date" value="{{ date }}" bindchange="onDateChange">
+        <view class="np-date-btn">
+          <text class="np-date-icon">📅</text>
+          <text class="np-date-day">{{ dateDay }}</text>
+        </view>
+      </picker>
+
+      <!-- 完成按钮 -->
+      <view class="np-done-btn" bindtap="onDone">
+        <text class="np-done-text">完成</text>
+      </view>
+
+    </view>
+  </view>
+
+</view>
